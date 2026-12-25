@@ -1,16 +1,20 @@
 # Alberta Oil & Gas Production Intelligence
 
-**How much of ARC’s reported gas growth came from the same wells?** This independent analysis follows 24 months of Alberta facility reporting and tests how the answer changes when the reporting population changes.
+**[Launch Interactive Dashboard](https://abansam.github.io/alberta-production-intelligence/) · [Executive Summary (PDF)](brief/Alberta-Production-Brief.pdf) · [Excel Reconciliation](excel/Alberta-Reconciliation.xlsx)**
 
-[Executive brief](brief/Alberta-Production-Brief.pdf) · [Excel reconciliation](excel/Alberta-Reconciliation.xlsx) · [Dashboard guide](DASHBOARD.md) · [Data dictionary](DICTIONARY.md) · [SQL measures](sql/kpis.sql)
+An independent analysis of Alberta's oil and gas production using 24 months of public Petrinex data, with a focus on operator performance, production trends, data governance and reporting accuracy.
 
-![Offline HTML executive overview for October 2026](dashboard/Overview.png)
+**Technology:** Python · Pandas · SQL · DuckDB · Excel · HTML · JavaScript
 
-## Try the dashboard
- 
-[GitHub Pages preview](https://abansam.github.io/alberta-production-intelligence/) · Available after Pages deployment. For offline access, use the steps below.
+| Source records | Production records | Well identifiers | Reporting operators |
+|---:|---:|---:|---:|
+| 13,069,179 | 4,246,286 | 148,260 | 434 |
 
-Open [docs/index.html](docs/index.html) locally after downloading the repository. GitHub’s code viewer displays the HTML source. Use a browser to run the dashboard.
+[![Interactive Dashboard](dashboard/Overview.png)](https://abansam.github.io/alberta-production-intelligence/)
+
+## Explore the dashboard
+
+[Open the live dashboard](https://abansam.github.io/alberta-production-intelligence/) — no installation or login required.
 
 1. Select natural gas and October 2026. Find ARC in sixth place on the operator leaderboard.
 2. Open Operations and select decreases to review ARC’s 39 flagged observations. The annual comparison remains fixed.
