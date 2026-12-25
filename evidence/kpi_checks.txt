@@ -1,0 +1,6 @@
+PASS | 48 product months and source totals
+PASS | 16473 operator groups, ranks, shares and YoY
+PASS | 144 facility zone groups
+PASS | 48 governance and gap controls
+PASS | 15612 review events and rate changes
+PASS | ARC continuing, entering and leaving volumes and ID counts for both products

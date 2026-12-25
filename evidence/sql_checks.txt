@@ -1,0 +1,10 @@
+dim_month: 24
+dim_operator: 434
+dim_well: 148,260
+dim_product: 2
+dim_facility: 16,266
+fact_production: 4,246,286
+production: 4,246,286
+48 monthly product balances passed
+24 partition comparisons passed
+Both uniqueness checks passed

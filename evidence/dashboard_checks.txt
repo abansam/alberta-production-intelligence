@@ -1,0 +1,11 @@
+Output 48
+Peers 16473
+Zones 144
+Checks 48
+Gaps 48
+Review 15612
+Bridge 9
+Period 24
+Fuel 2
+DAX definitions 27
+Visuals 30

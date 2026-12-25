@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alberta | Production intelligence</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142f44;font:14px Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e41;color:#fff}header>div,main{width:95%;max-width:1440px;margin:auto}header>div,.row,nav,.tools{display:flex;align-items:center;gap:12px}header>div{height:74px;justify-content:space-between}
+strong{font-size:18px;letter-spacing:-.4px}header small{display:block;color:#91c8ce;font-size:10px;letter-spacing:2px;margin-top:4px}
+button,select{font:inherit;font-weight:600;cursor:pointer;color:#2a4356;background:white;border:1px solid #d6e1e6;border-radius:7px;padding:10px 13px}
+nav{height:100%;gap:18px}nav button{color:#b8cdd5;background:none;border:none;border-radius:0;height:100%;padding:0 6px;border-bottom:3px solid transparent}nav .on,nav button:hover{color:white;border-color:#61d8c2}
+main{padding:24px 0}.row{justify-content:space-between}h1{margin:0 0 6px;letter-spacing:-1px;font-size:29px}p{margin:0;color:#587084;font-size:13px;line-height:1.5}
+.seg{background:#e2eaee;border-radius:8px;padding:3px;display:flex}.seg button{border:none;background:none;color:#587084}.seg .on{background:white;color:#076d68;box-shadow:0 1px 4px #13374620}
+.grid{display:grid;gap:15px;margin-top:16px;grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.65fr 1fr}.card{background:white;border-radius:12px;border:1px solid #dae4e9;padding:18px 20px;min-width:0}
+.k{font-size:13px;font-weight:bold;color:#546e7e}.big{font-size:32px;letter-spacing:-1px;font-weight:bold;margin:9px 0 7px}.big span{font-size:15px;letter-spacing:0;color:#647886}
+.up{color:#06766b}.down{color:#b24e26}.num{font-weight:bold}h2{font-size:17px;margin:0 0 5px;letter-spacing:-.35px}svg{display:block;overflow:visible}
+.chart{width:100%;margin-top:8px;max-height:213px}svg text{font:12px Arial;fill:#587084}.bar{background:#ebf1f3;border-radius:4px;overflow:hidden;height:9px;margin:7px 0 15px}.bar i{display:block;background:#12867e;height:100%;border-radius:4px}
+.label{font-weight:600;font-size:13px}.regional{margin-top:18px}.pill{background:#e5f6f1;color:#096962;border-radius:5px;padding:5px 9px;font-size:12px;font-weight:bold}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:13px}td,th{padding:9px 10px;border-bottom:1px solid #e7edf0}th{background:#f1f5f7;font-size:12px;color:#4c6677}td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}tr.arc{background:#e3f6f2;color:#006d67;font-weight:bold}tr:hover{background:#f1f7fa}.scroll{margin-top:14px;overflow:auto;max-height:304px}thead{position:sticky;top:0}footer{display:flex;justify-content:space-between;margin-top:16px;color:#526b7b;font-size:12px;gap:16px}
+a{color:inherit}.note{background:#e6f3f3;padding:12px 15px;color:#1a5357;font-size:13px;line-height:1.5;border-radius:7px;margin-top:12px}
+#tip{position:fixed;pointer-events:none;background:#102e41;color:white;padding:9px 13px;border-radius:6px;display:none;z-index:4}.scroll select{max-width:230px}
+@media(max-width:940px){header>div{height:auto;flex-direction:column;padding-top:14px}nav button{padding:12px 0;font-size:12px}.row.top{flex-wrap:wrap}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.tools{flex-wrap:wrap}.card{padding:14px}.big{font-size:24px}.row{flex-wrap:wrap}footer{flex-direction:column}nav{gap:12px}.label{font-size:12px}select{max-width:240px}}
+@media(max-width:540px){.grid{gap:8px}.tools{gap:6px}button,select{font-size:12px;padding:9px}.card{padding:12px}.big span{display:block}.k,p{font-size:12px}h1{font-size:24px}.chart text{font-size:17px}nav{gap:9px}nav button{font-size:11px}}
+</style>
+<header><div><div class="row"><svg width="43" height="36" viewBox="0 0 43 36"><path d="M1 31L18 4L26 17L32 9L43 31H35L31 22L25 30L18 17L9 31Z" fill="#62dbc1"/><path d="M14 31L18 24L22 31Z" fill="white"/></svg><div><strong>Alberta Production</strong><small>ENERGY INTELLIGENCE</small></div></div>
+<nav><button>Executive overview</button><button>Operations</button><button>Data quality</button></nav></div></header>
+<main><div class="row top"><div><h1 id="title"></h1><p id="sub"></p></div><div class="tools"><div class="seg"><button>Natural gas</button><button>Oil + bitumen</button></div><select id="month" aria-label="Reporting month"></select><button id="export">↓ CSV</button></div></div>
+<section id="body"></section><footer><span>Source · <a href="https://www.petrinex.ca/public-data/apd/">Petrinex Alberta</a> · Public PROD records · Nov 2024 – Oct 2026</span><span>Abansam Mammarappalli &nbsp; / &nbsp; Independent analysis · Offline HTML</span></footer></main><div id="tip"></div>
+<script>
+const raw=/*DATA*/;
+const data=Object.fromEntries(Object.entries(raw).map(([k,[h,...rows]])=>[k,rows.map(r=>Object.fromEntries(h.map((n,i)=>[n,r[i]])))]))
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)],fmt=(x,n=0)=>(+x).toLocaleString('en-CA',{minimumFractionDigits:n,maximumFractionDigits:n}),pct=x=>x===''?'—':(+x>0?'+':'')+fmt(x,2)+'%',esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const date=x=>new Date(x+'T12:00:00').toLocaleDateString('en-CA',{month:'short',year:'numeric'}),change=x=>'<b class="'+(+x<0?'down':'up')+'">'+pct(x)+'</b>'
+let page=0,prod='GAS',op='0G30',direction='all',download=[],file=''
+const months=[...new Set(data.executive_monthly.map(x=>x.month_start))].sort().reverse()
+$('#month').innerHTML=months.map(m=>'<option value="'+m+'">'+date(m)+'</option>').join('')
+const selected=key=>data[key].filter(r=>r.product_id===prod&&r.month_start===$('#month').value)
+const card=(label,val,unit,desc)=>'<div class="card"><div class="k">'+label+'</div><div class="big">'+val+' <span>'+unit+'</span></div><p>'+desc+'</p></div>'
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([cls,...r])=>'<tr class="'+cls+'">'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'+(rows.length?'':'<p style="padding:20px">No matching observations for this selection.</p>')+'</div>'
+function line(series,attr,scale,unit){
+ let vals=series.map(x=>+x[attr]/scale),lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.18||1;lo-=pad;hi+=pad
+ let X=i=>65+i*610/(vals.length-1),Y=v=>171-(v-lo)*148/(hi-lo),s='<svg class="chart" viewBox="0 0 700 208" role="img" aria-label="Monthly trend"><defs><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#13a492" stop-opacity=".24"/><stop offset="1" stop-color="#13a492" stop-opacity=".01"/></linearGradient></defs>'
+ for(let i=0;i<=4;i++){let v=lo+i*(hi-lo)/4;s+='<path stroke="#dfe9ec" stroke-dasharray="4 3" d="M65 '+Y(v)+'h610"/><text x="54" text-anchor="end" y="'+(Y(v)+4)+'">'+fmt(v,1)+'</text>'}
+ let path=vals.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join(' ')
+ s+='<path fill="url(#shade)" d="'+path+'L675 171H65Z"/><path fill="none" stroke="#07847b" stroke-width="3" stroke-linejoin="round" d="'+path+'"/>'
+ vals.forEach((v,i)=>{let m=series[i].month_start,sel=m===$('#month').value
+ if(i%5===0||i===23)s+='<text x="'+X(i)+'" y="196" text-anchor="middle">'+date(m).replace(' 20',' ’')+'</text>'
+ if(sel)s+='<path stroke="#d68b43" d="M'+X(i)+' 18V172"/>'
+ s+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="'+(sel?6:3)+'" fill="'+(sel?'#db8336':'#07847b')+'" stroke="white"/><rect data-month="'+m+'" data-tip="'+date(m)+' · '+fmt(v,2)+' '+unit+'" x="'+(X(i)-13)+'" y="10" width="26" height="165" fill="transparent" style="cursor:pointer"/>'
+ });return s+'</svg>'
+}
+const bar=(name,n,share,color='#12867e')=>'<div class="row label"><span>'+name+'</span><span>'+n+'</span></div><div class="bar"><i style="background:'+color+';width:'+share+'%"></i></div>'
+function render(){
+ let m=$('#month').value,gas=prod==='GAS',scale=gas?1000:1,unit=gas?'million m³':'m³',vol=v=>fmt(v/scale,gas?1:0),rateUnit=gas?'10³ m³/day':'m³/day',s='',ops=selected('operator_monthly').sort((a,b)=>a.volume_rank-b.volume_rank),arc=ops.find(r=>r.operator_id==='0G30'),e=selected('executive_monthly')[0],q=selected('quality_monthly')[0],g=selected('gap_monthly')[0]
+ all('nav button').forEach((b,i)=>b.classList.toggle('on',i===page));all('.seg button').forEach((b,i)=>b.classList.toggle('on',i===+!gas))
+ $('#title').textContent=['Executive overview','Operational performance','Data quality & governance'][page]
+ $('#sub').textContent=date(m)+'  /  '+(gas?'Natural gas':'Crude oil and crude bitumen')+'  /  Alberta reporting facilities'
+ const series=key=>data[key].filter(r=>r.product_id===prod)
+ if(page===0){
+ download=ops;file='operators'
+ s='<div class="grid">'+card('Reported volume',vol(e.volume),unit,change(e.yoy_pct)+' vs prior year')+card('Active well IDs',fmt(e.active_ids),'','Positive reported volume')+card('Daily output per active ID',fmt(e.daily_per_active_id,2),rateUnit,'Calendar-day average')+card('ARC volume rank',arc?'#'+arc.volume_rank:'—','of '+ops.length,arc?fmt(arc.share_pct,2)+'% of reported volume':'No observation')+'</div>'
+ s+='<div class="grid two"><div class="card"><div class="row"><h2>Monthly production</h2><span class="pill">'+unit+'</span></div><p>Select a point to change the reporting month.</p>'+line(series('executive_monthly'),'volume',gas?1000:1000000,'million m³').replace('Monthly trend','Monthly trend in million m³')+'</div><div class="card"><h2>Production by facility zone</h2><p>Share by survey meridian · '+unit+'</p><div class="regional">'+selected('region_monthly').sort((a,b)=>b.volume-a.volume).map((r,i)=>bar(r.facility_zone+' &nbsp; '+fmt(r.volume/e.volume*100,1)+'%',vol(r.volume),100*r.volume/e.volume,['#117f78','#44789b','#dd9751'][i])).join('')+'</div><p>Zones describe facilities, not well locations.</p></div></div>'
+ if(!gas)s=s.replace('<span class="pill">m³','<span class="pill">million m³')
+ s+='<div class="card" style="margin-top:15px"><div class="row"><h2>Operator leaderboard</h2><p>Volume in '+unit+' · Scroll for all '+ops.length+' operators</p></div>'+table(['Rank','Reporting operator','Volume','Share','YoY','Active IDs'],ops.map(r=>[r===arc?'arc':'',r.volume_rank,esc(r.operator_name),vol(r.volume),fmt(r.share_pct,2)+'%',change(r.yoy_pct),fmt(r.active_ids)]))+'</div>'
+ }
+ if(page===1){
+ if(op&&!ops.some(r=>r.operator_id===op))op=''
+ let sel=ops.find(r=>r.operator_id===op)||e,rows=selected('rate_review').filter(r=>!op||r.operator_id===op),filtered=rows.filter(r=>direction==='all'||r.rate_flag===direction)
+ download=filtered;file='review'
+ s='<div class="row" style="margin-top:16px"><div class="tools"><b>Monthly operator</b><select id="op" aria-label="Operator"><option value="">All operators</option>'+ops.map(r=>'<option value="'+esc(r.operator_id)+'" '+(r.operator_id===op?'selected':'')+'>'+esc(r.operator_name)+'</option>').join('')+'</select></div><p>Monthly selection applies to cards and review table.</p></div>'
+ s+='<div class="grid">'+card('Reported volume',vol(sel.volume),unit,change(sel.yoy_pct)+' vs prior year')+card('Active well IDs',fmt(sel.active_ids),'','Distinct for product')+card('Rate decreases',rows.filter(r=>r.rate_flag==='drop').length,'','Flagged for review')+card('Rate increases',rows.filter(r=>r.rate_flag==='rise').length,'','Flagged for review')+'</div>'
+ let br=series('arc_bridge'),net=br.reduce((a,r)=>a+ +r.volume_change,0),max=Math.max(...br.map(r=>Math.abs(r.volume_change)))
+ s+='<div class="grid two"><div class="card"><h2>ARC Resources · annual volume change</h2><p>Fixed comparison · 12 months ending Oct 2026 vs Oct 2025 · '+unit+'</p><div class="regional">'+br.map(r=>bar(r.cohort.replace(' - ',' · '),(r.volume_change>0?'+':'')+vol(r.volume_change),Math.abs(r.volume_change)*100/max,r.volume_change>0?'#11877f':'#d88444')).join('')+'</div></div><div class="card"><div class="pill" style="display:inline-block">ARC · fixed annual comparison</div><div class="big">'+(net>0?'+':'')+vol(net)+' <span>'+unit+'</span></div><h2>'+ (gas?'Entering IDs offset lower output from continuing IDs':'Entering IDs only partly offset lower output from continuing IDs')+'</h2><p>Entering and leaving refer to the reporting population. They do not establish a new drill, sale or closure.</p><div class="note">Check producing months and reported hours before attributing a change to well performance.</div></div></div>'
+ s+='<div class="card" style="margin-top:15px"><div class="row"><h2>Rate review · '+filtered.length+' observations</h2><select aria-label="Change direction" id="direction">'+['all','drop','rise'].map((k,i)=>'<option value="'+k+'" '+(k===direction?'selected':'')+'>'+['Both directions','Decreases','Increases'][i]+'</option>').join('')+'</select></div><p>'+rateUnit+' · Same facility and operator · Top 1% absolute change with a drop ≥50% or a rise ≥100%.</p>'+table(['Well ID','Facility','Operator ID','Previous rate','Current rate','Change','Hours'],filtered.map(r=>['',esc(r.well_id),esc(r.facility_id),esc(r.operator_id),fmt(r.previous_rate,2),fmt(r.daily_rate,2),change(r.mom_rate_pct),r.hours||r.hours_status]))+'</div>'
+ }
+ if(page===2){
+ download=series('quality_monthly').map((r,i)=>({...r,...series('gap_monthly')[i]}));file='quality-history'
+ s='<div class="grid">'+card('Production records',fmt(q.records),'','Selected month and product')+card('Core fields complete',fmt(q.core_complete_pct,2)+'%','','Volume and required IDs')+card('Duplicate rows',fmt(q.excess_keys),'','Beyond first at reporting grain')+card('Rate review share',q.review_pct===''?'—':fmt(q.review_pct,2)+'%','',fmt(q.comparable)+' comparable records')+'</div>'
+ s+='<div class="grid two"><div class="card"><h2>Numeric hours coverage</h2><p>Percentage of production records with reported hours</p>'+line(series('quality_monthly'),'hours_reported_pct',1,'%')+'</div><div class="card"><h2>Hours disclosure</h2><p>Missing values are never replaced with zero.</p><div class="regional">'+['reported_hours','blank_hours','masked_hours'].map((k,i)=>bar(['Reported','Blank','Masked'][i]+' · '+fmt(q[k]),fmt(100*q[k]/q.records,2)+'%',100*q[k]/q.records,['#11877f','#44789b','#db934d'][i])).join('')+'</div></div></div>'
+ s+='<div class="card" style="margin-top:15px"><h2>Validation register</h2>'+table(['Control','Interpretation','Count'],[['','Hours outside calendar','Review seasonal clock changes',fmt(q.calendar_review)],['','Multiple facilities','Preserved at facility level',fmt(q.multi_facility_rows)],['','Case normalization','Well IDs converted to uppercase',fmt(q.normalized_rows)],['','Returns after a gap','Well IDs observed again this month',fmt(g.returning_after_gap)],['','Unobserved months','Total length of gaps ending this month',fmt(g.unobserved_months)],['','Rate changes','Review signals across comparable rows',fmt(+q.drops+ +q.rises)]])+'<div class="note">A complete record can still have blank or confidential hours. Gaps alone do not establish missing submissions.</div></div>'
+ }
+ $('#body').innerHTML=s;$('#export').disabled=!download.length;$('#export').title='Export '+file
+ if($('#op')){$('#op').onchange=ev=>{op=ev.target.value;render()};$('#direction').onchange=ev=>{direction=ev.target.value;render()}}
+ all('[data-month]').forEach(el=>{el.onclick=()=>{$('#month').value=el.dataset.month;$('#tip').style.display='none';render()};el.onmousemove=ev=>{let t=$('#tip');t.textContent=el.dataset.tip;t.style.cssText='display:block;left:'+Math.max(0,Math.min(innerWidth-245,ev.clientX+8))+'px;top:'+(ev.clientY-40)+'px'};el.onmouseleave=()=>$('#tip').style.display='none'})
+}
+all('nav button').forEach((b,i)=>b.onclick=()=>{page=i;render()});all('.seg button').forEach((b,i)=>b.onclick=()=>{prod=i?'OIL':'GAS';render()});$('#month').onchange=render
+$('#export').onclick=()=>{if(!download.length)return;const cols=Object.keys(download[0]),a=document.createElement('a'),csv=[cols,...download.map(r=>cols.map(c=>r[c]))].map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=file+'-'+prod+(page===2?'':'-'+$('#month').value)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+render()
+</script></html>
