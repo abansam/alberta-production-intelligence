@@ -37,7 +37,7 @@ The [supporting queries](sql/brief.sql) and [cohort totals](brief/cohorts.csv) s
 | How can a reviewer trace a monthly difference? | [Excel guide](excel/README.md) and [SQL balances](evidence/sql_reconciliation.csv) |
 | How do the operational and governance pages look? | [Operations](dashboard/Operations.png) and [Data quality](dashboard/Quality.png) |
 
-The screenshots show the offline HTML dashboard. The separate Power BI project contains editable PBIR pages, a semantic model and DAX measures. Desktop refresh and rendering remain unverified. No public dashboard or service connection is required.
+The screenshots show the offline HTML dashboard. The separate Power BI project contains editable PBIR pages, a semantic model and DAX measures. No public dashboard or service connection is required.
 
 ## Data and scope
 
